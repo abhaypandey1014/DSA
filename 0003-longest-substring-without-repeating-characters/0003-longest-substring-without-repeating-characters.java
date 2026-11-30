@@ -9,13 +9,14 @@ class Solution {
             char ch = s.charAt(right);
             map.put(ch,map.getOrDefault(ch,0)+1);
             while(map.get(ch)>1){
-                max = Math.max(max,right-left);
+                // max = Math.max(max,right-left);
                 char ch1 = s.charAt(left);
                 map.put(ch1,map.getOrDefault(ch1,0)-1);
                 left++;
+                
             }
+            max = Math.max(max,right-left+1);
         }
-        max = Math.max(max,right-left);
         return max;
     }
 }
