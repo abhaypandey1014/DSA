@@ -1,31 +1,18 @@
 class Solution {
-        public int mincostTickets(int[] days, int[] costs) {
-        int[] dp = new int[days.length];
-        return minCostTickets(days, costs, 0, dp);
-    }
-    
-    public static int minCostTickets(int[] days, int[] costs, int day, int[] dp){
-        if(day >= days.length) return 0;
-        //return previously calculated day
-        if(dp[day] != 0) return dp[day];
-         int i;
-        
-        //Attempt to buy a one-day ticket
-        int buyOneDay =  minCostTickets(days, costs, day + 1, dp) + costs[0];
+    public int help(int[] days, int[] costs,int i,int curr,int dp[][]){
+        if(i>=days.length) return 0;
+        if(dp[i][curr]!=-1) return dp[i][curr];
+        if(curr>=days[i]) return dp[i][curr] = help(days,costs,i+1,curr,dp);
+        int way1 = costs[0]+help(days,costs,i+1,days[i],dp);
+        int way2 = costs[1]+help(days,costs,i+1,days[i]+6,dp);
+        int way3 = costs[2]+help(days,costs,i+1,days[i]+29,dp);
 
-        //Attempt to buy a seven-day ticket and skip all days that will be included in this ticket
-        for(i = day; i < days.length; i++)
-            if(days[i] >= days[day] + 7) break;
-        int buySevenDays = minCostTickets(days, costs, i, dp) + costs[1];
-        
-        //Attempt to buy a thirty-day ticket and skip all days that will be included in this ticket
-        for(i = day; i < days.length; i++)
-            if(days[i] >= days[day] + 30) break;
-        int buyThirtyDays = minCostTickets(days, costs, i, dp) + costs[2];
-        
-        //return minimum of three options
-        int result = Math.min(Math.min(buyOneDay, buySevenDays), buyThirtyDays);
-        dp[day] = result;
-        return result;
-    }   
+        return dp[i][curr] = Math.min(way1,Math.min(way2,way3));
     }
+    public int mincostTickets(int[] days, int[] costs) {
+        int n = days.length;
+        int dp[][] = new int[days.length][400];
+        for(int i = 0;i<dp.length;i++) Arrays.fill(dp[i],-1);
+        return help(days,costs,0,0,dp);
+    }
+}
